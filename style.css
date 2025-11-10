@@ -1,0 +1,387 @@
+/* --- CONFIGURAÇÃO GLOBAL --- */
+:root {
+    --color-neon: #00ff00; /* Verde Neon */
+    --color-highlight: #00bfff; /* Azul Elétrico */
+    --color-secondary-neon: #ff00ff; /* Magenta (Para contrastes) */
+    --color-background: #080808; 
+    --font-terminal: 'Consolas', 'Courier New', monospace;
+    --main-padding: 25px;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-neon);
+    font-family: var(--font-terminal);
+    margin: 0;
+    padding: var(--main-padding);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    z-index: -1;
+    transition: background-color 0.5s, box-shadow 0.5s; 
+}
+
+/* ---------------------------------------------------- */
+/* --- EFEITOS DE FUNDO E TELA FIXOS --- */
+/* ---------------------------------------------------- */
+
+.background-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; 
+    background: repeating-linear-gradient(
+        transparent, 
+        transparent 5px, 
+        rgba(0, 255, 0, 0.05) 6px, 
+        rgba(0, 255, 0, 0.05) 7px
+    );
+    animation: rain 30s linear infinite; 
+}
+
+@keyframes rain {
+    to {
+        background-position: 0 100vh;
+    }
+}
+
+.scanline-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100; 
+    pointer-events: none; 
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 50%,
+        rgba(0, 0, 0, 0.2) 50%
+    );
+    background-size: 100% 4px; 
+    opacity: 0.1; 
+    animation: scan 10s linear infinite;
+}
+
+@keyframes scan {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 4px; }
+}
+
+/* ---------------------------------------------------- */
+/* --- CONTAINERS E BORDAS --- */
+/* ---------------------------------------------------- */
+
+.terminal-body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 15px;
+    border: 1px solid var(--color-neon);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.85); 
+    transition: box-shadow 0.3s;
+}
+
+.glow-border {
+    padding: 20px;
+    border: 3px double var(--color-highlight); 
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.5); 
+    margin-bottom: 40px;
+    background-color: rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+/* Efeito Hover nas seções principais */
+.glow-border:hover {
+    box-shadow: 0 0 20px rgba(0, 191, 255, 1); 
+    transform: translateY(-2px); 
+    border-color: var(--color-secondary-neon);
+}
+
+/* ---------------------------------------------------- */
+/* --- CABEÇALHO E CONTATO --- */
+/* ---------------------------------------------------- */
+
+.terminal-header {
+    border-bottom: none; 
+    text-align: center;
+}
+
+.name-display {
+    font-size: 3em;
+    color: var(--color-highlight);
+    text-transform: uppercase;
+    letter-spacing: 7px;
+    text-shadow: 0 0 10px rgba(0, 191, 255, 1); 
+    animation: pulse 1.5s infinite alternate; 
+    transition: color 0.3s;
+}
+
+@keyframes pulse {
+    from { opacity: 0.8; }
+    to { opacity: 1; }
+}
+
+.role-tag {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    color: var(--color-secondary-neon);
+    text-shadow: 0 0 5px var(--color-secondary-neon);
+}
+
+.contact-log {
+    justify-content: center;
+    gap: 30px;
+    font-size: 1em;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* Estilo para os spans (Telefone e Email) */
+.contact-log span {
+    background-color: rgba(0, 255, 0, 0.1);
+    padding: 5px 10px;
+    border: 1px solid var(--color-neon);
+    border-radius: 2px; 
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.contact-log span:hover {
+    background-color: var(--color-neon);
+    color: var(--color-background);
+    transform: scale(1.05); 
+    box-shadow: 0 0 10px var(--color-neon);
+}
+
+/* --- ESTILO ESPECÍFICO PARA O LINKEDIN (BOTÃO) --- */
+
+.linkedin-link {
+    text-decoration: none;
+    color: var(--color-highlight); 
+    background-color: rgba(0, 191, 255, 0.1);
+    padding: 5px 15px;
+    border: 1px solid var(--color-highlight);
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    /* Animação de "piscada" */
+    animation: flash 4s infinite alternate; 
+}
+
+@keyframes flash {
+    0%, 30% { opacity: 1; box-shadow: 0 0 5px rgba(0, 191, 255, 0.5); }
+    31%, 40% { opacity: 0.8; box-shadow: 0 0 10px rgba(0, 191, 255, 1); }
+    100% { opacity: 1; box-shadow: 0 0 5px rgba(0, 191, 255, 0.5); }
+}
+
+/* Efeito Hover do LinkedIn */
+.linkedin-link:hover {
+    color: var(--color-background);
+    background-color: var(--color-highlight);
+    box-shadow: 0 0 20px var(--color-highlight);
+    transform: scale(1.05);
+    animation: none; 
+}
+
+/* ---------------------------------------------------- */
+/* --- SEÇÕES GERAIS E PERFIL --- */
+/* ---------------------------------------------------- */
+
+.terminal-section {
+    padding: 20px 0;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 1.8em;
+    color: var(--color-neon);
+    text-shadow: 0 0 5px var(--color-neon);
+    border-bottom: 2px dashed var(--color-neon);
+    margin-bottom: 25px;
+}
+
+.profile-text {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-left: 5px solid var(--color-highlight);
+    margin-bottom: 30px;
+}
+
+#typing-text {
+    border-right: .15em solid var(--color-neon); 
+    white-space: pre-wrap; 
+    animation: none;
+}
+
+.education-item {
+    padding: 8px 0;
+    border-bottom: 1px dotted rgba(0, 255, 0, 0.3);
+    transition: background-color 0.2s;
+    display: flex;
+    gap: 15px;
+    font-size: 0.95em;
+    margin-bottom: 5px;
+}
+
+.education-item:hover {
+    background-color: rgba(0, 191, 255, 0.1);
+}
+
+.edu-year {
+    color: var(--color-highlight);
+    font-weight: bold;
+}
+
+/* ---------------------------------------------------- */
+/* --- EXPERIÊNCIAS E JOB ENTRIES (Listas Reativas) --- */
+/* ---------------------------------------------------- */
+
+.job-entry {
+    margin-bottom: 25px;
+    border: 1px dashed rgba(0, 255, 0, 0.3);
+    padding: 10px;
+    transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+.job-entry:hover {
+    border-color: var(--color-neon);
+    background-color: rgba(0, 255, 0, 0.08); 
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.8);
+}
+
+.job-title {
+    color: var(--color-neon);
+    font-size: 1.3em;
+    transition: color 0.1s;
+}
+
+.job-entry:hover .job-title {
+    color: var(--color-secondary-neon);
+    animation: glitch-text 0.1s infinite alternate; 
+}
+
+@keyframes glitch-text {
+    0% { transform: translate(1px, 1px); }
+    100% { transform: translate(-1px, -1px); }
+}
+
+.job-period {
+    color: var(--color-highlight);
+    font-size: 0.9em;
+    margin-top: -5px;
+    margin-bottom: 10px;
+}
+
+.job-details {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.job-details li:before {
+    content: ">> ";
+    color: var(--color-highlight);
+    font-weight: bold;
+}
+
+.job-details li {
+    padding: 5px 0;
+    position: relative;
+    opacity: 0; 
+    animation: fadeIn 0.5s forwards;
+    transition: color 0.2s, transform 0.2s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Ajusta o delay da animação para cada item da lista (necessário repetir no HTML) */
+.job-details li:nth-child(1) { animation-delay: 0.1s; }
+.job-details li:nth-child(2) { animation-delay: 0.3s; }
+.job-details li:nth-child(3) { animation-delay: 0.5s; }
+
+.job-details li:hover {
+    color: var(--color-highlight);
+    transform: translateX(5px);
+    text-shadow: 0 0 3px var(--color-highlight);
+}
+
+/* ---------------------------------------------------- */
+/* --- SKILLS E BARRAS DE PROGRESSO --- */
+/* ---------------------------------------------------- */
+
+.skills-matrix h3, .soft-skills-block h3, .language-block h3 {
+    color: var(--color-highlight);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.skill-item {
+    background-color: #1a1a1a;
+    border: 2px solid var(--color-neon);
+    margin: 10px 0;
+    height: 30px;
+    line-height: 30px;
+    padding-left: 10px;
+    position: relative;
+    color: var(--color-background); 
+    font-weight: bold;
+    z-index: 1;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.5); 
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.skill-item:hover {
+    box-shadow: 0 0 15px rgba(255, 255, 0, 0.8);
+    border-color: #ffff00;
+}
+
+.skill-item::before {
+    content: attr(data-text); 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background-color: var(--color-neon);
+    transition: width 1.5s ease-out; 
+    overflow: hidden;
+    padding-left: 10px;
+    color: var(--color-background);
+    z-index: -1;
+}
+
+.skill-item.loaded::before {
+    width: calc(var(--level) * 1%); 
+}
+
+.soft-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.soft-list li {
+    background-color: rgba(0, 191, 255, 0.2);
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    border-left: 5px solid var(--color-highlight);
+    transition: all 0.3s;
+}
+
+.soft-list li:hover {
+    background-color: var(--color-highlight);
+    color: var(--color-background);
+    border-left-color: var(--color-neon);
+    transform: translateX(-3px);
+}
+
+.language-block p {
+    margin: 5px 0;
+}
+
+.language-block p:nth-child(even) {
+    color: var(--color-highlight);
+}
